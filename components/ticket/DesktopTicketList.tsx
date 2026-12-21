@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 import { shuffleArray } from '@/utils/shuffleArrayUtils';
+import { safePosterSrc } from '@/utils/imageUtils';
 
 const Skeleton = ({ className }: { className: string }) => (
   <div className={`animate-pulse bg-gray-10 rounded-lg ${className}`} />
@@ -72,7 +73,7 @@ const DesktopTicketList = ({
               <div className="flex items-start relative w-[184px] h-[257px] rounded-lg overflow-hidden cursor-pointer">
                 <Link href={`/ticket/${show.ticketInfoId}`}>
                   <Image
-                    src={show.posterUrl}
+                    src={safePosterSrc(show.posterUrl)}
                     alt={show.title}
                     fill
                     sizes="184px"

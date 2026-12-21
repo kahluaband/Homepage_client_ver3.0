@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { safePosterSrc } from '@/utils/imageUtils';
+
 interface Show {
   title: string;
   posterUrl: string;
@@ -23,7 +25,7 @@ const WidePlaylistItem = ({ show, id }: { show: Show; id: string }) => {
 
           {/* 이미지 */}
           <Image
-            src={show.posterUrl}
+            src={safePosterSrc(show.posterUrl)}
             alt={show.title}
             fill
             className="object-cover rounded-l-[10px]"

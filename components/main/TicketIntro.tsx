@@ -5,6 +5,7 @@ import { TicketButton, TicketInfo } from './TicketInfo';
 
 import { PerformanceResponse } from '@/types/performace';
 import { formatDate, formatDateTime } from '@/utils/dateUtils';
+import { safePosterSrc } from '@/utils/imageUtils';
 
 interface TicketIntroProps {
   className?: string;
@@ -24,7 +25,7 @@ export const TicketIntroPad = ({
     >
       <div className="flex shrink-0 relative rounded-[16px] w-[264px] h-[351px] pad:w-[246px] pad:h-[329px] dt:w-[282px] dt:h-[377px]">
         <Image
-          src={performance.poster_image_url}
+          src={safePosterSrc(performance.poster_image_url)}
           alt="poster"
           fill
           sizes="100vw"
@@ -74,7 +75,11 @@ export const TicketIntroPhone = ({
         </div>
 
         <div className="flex shrink-0 absolute top-0 rounded-[16px] w-[264px] h-[351px]">
-          <Image src={performance.poster_image_url} alt="poster" fill />
+          <Image
+            src={safePosterSrc(performance.poster_image_url)}
+            alt="poster"
+            fill
+          />
         </div>
       </div>
       <TicketButton className="flex mt-[32px]" />
