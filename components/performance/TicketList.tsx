@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import WidePlaylistItem from '../ticket/WidePlaylistItem';
 
 import { authInstance } from '@/api/auth/axios';
+import { safePosterSrc } from '@/utils/imageUtils';
 
 interface Performance {
   ticketInfoId: number;
@@ -134,7 +135,7 @@ const TicektList = () => {
             <Link href={`/ticket/${performance.ticketInfoId}`}>
               <div className="relative w-full h-[257px] dt:h-[380px] rounded-lg overflow-hidden cursor-pointer">
                 <Image
-                  src={performance.posterUrl}
+                  src={safePosterSrc(performance.posterUrl)}
                   alt={performance.title}
                   fill
                   className="object-cover"

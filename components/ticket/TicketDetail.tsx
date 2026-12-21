@@ -11,9 +11,9 @@ import DropdownMenu from '@/components/templates/ticket/DropdownMenu';
 import TicketOption from '@/components/templates/ticket/TicketOption';
 import RecommendedList from '@/components/ticket/RecommendedList';
 import Bar from '@/components/ui/Bar';
-import defaultPoster from '@/public/image/ticket/DefaultPoster.svg';
 import { PerformanceDetail } from '@/types/performace';
 import { formatDateTime } from '@/utils/dateUtils';
+import { safePosterSrc } from '@/utils/imageUtils';
 
 const apikey = process.env.NEXT_PUBLIC_KAKAOMAP_KEY;
 
@@ -329,7 +329,7 @@ const TicketDetail = ({ id: prodId }: TicketDetailProps) => {
           <>
             <div className="flex flex-col pad:flex-row  pad:h-[328px] w-full pad:w-full dt:h-[376px] dt:justify-center mx-auto">
               <Image
-                src={ticketInfo?.poster_image_url || defaultPoster}
+                src={safePosterSrc(ticketInfo?.poster_image_url)}
                 alt="포스터사진"
                 width={833}
                 height={376}
