@@ -90,7 +90,7 @@ export default function RootLayout({
             content="안녕하세요 홍익대학교 컴퓨터공학과 밴드부 Kahlua 입니다!"
           />
           <meta property="og:type" content="website" />
-          <meta property="og:url" content="https://kahluaband.com" />
+          <meta property="og:url" content="https://kahluaband.co.kr" />
         </head>
         <body className={roboto.className}>
           <div className="font-pretendard w-full h-auto mb-40">

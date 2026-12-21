@@ -38,7 +38,7 @@ const ReservationPage = () => {
     const accessToken = Cookie.get('access_token');
     // 1. 클라이언트 생성
     const client = new StompJs.Client({
-      webSocketFactory: () => new SockJS('https://api.kahluaband.com/ws'),
+      webSocketFactory: () => new SockJS('https://api.kahluaband.co.kr/ws'),
       connectHeaders: {
         Authorization: `Bearer ${accessToken}`,
       },
